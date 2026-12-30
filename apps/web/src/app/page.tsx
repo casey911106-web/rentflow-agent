@@ -1,7 +1,6 @@
 import Link from 'next/link';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
-const WA_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '971585063316';
 
 interface PublicProperty {
   id: string;
@@ -179,9 +178,6 @@ export default async function MarketplacePage({
         )}
       </main>
 
-      <footer className="border-t border-gray-light bg-white py-6 text-center text-xs text-gray-medium">
-        <p>WhatsApp us anytime: <a href={`https://wa.me/${WA_NUMBER}`} className="text-teal hover:underline">+{WA_NUMBER.replace(/(\d{3})(\d{2})(\d{3})(\d+)/, '$1 $2 $3 $4')}</a></p>
-      </footer>
     </div>
   );
 }

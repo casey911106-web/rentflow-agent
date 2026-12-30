@@ -65,15 +65,6 @@ export default function SettingsPage() {
           )}
         </section>
 
-        <section className="rounded-md border border-gray-light bg-white p-6 shadow-card">
-          <h3 className="mb-2">WhatsApp business number</h3>
-          <p className="text-sm text-gray-medium">
-            Default: <span className="font-mono text-near-black">+971 58 506 3316</span>
-          </p>
-          <p className="mt-1 text-xs text-gray-medium">
-            Update in <code>AppSetting</code> with key <code>whatsapp.business_number</code>.
-          </p>
-        </section>
       </div>
     </div>
   );

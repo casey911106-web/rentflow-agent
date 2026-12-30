@@ -207,7 +207,6 @@ export function DashboardNav() {
             <LogOut size={18} />
             <span className="flex-1 text-left">Sign out</span>
           </button>
-          <p className="mt-3 px-3 text-xs text-slate-400">WhatsApp: +971 58 506 3316</p>
         </div>
       </aside>
     </>
