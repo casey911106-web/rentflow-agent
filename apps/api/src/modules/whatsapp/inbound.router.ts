@@ -319,6 +319,7 @@ export class InboundRouter {
         sourceId: sourceRow.id,
         whatsappConversationId: conversationId,
         phoneE164: msg.from,
+        fullName: msg.profileName,
         status: 'new',
         attributionConfidence,
         firstSeenAt: msg.receivedAt,

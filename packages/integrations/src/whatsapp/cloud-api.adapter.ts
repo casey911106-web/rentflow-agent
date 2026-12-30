@@ -126,10 +126,10 @@ export class CloudApiWhatsAppAdapter implements WhatsAppAdapter {
     for (const entry of entries) {
       const changes = (entry as { changes?: unknown[] })?.changes ?? [];
       for (const change of changes) {
-        const value = (change as { value?: { messages?: unknown[]; metadata?: { display_phone_number?: string } } })?.value;
+        const value = (change as { value?: { messages?: unknown[]; contacts?: { profile?: { name?: string } }[]; metadata?: { display_phone_number?: string } } })?.value;
         const messages = value?.messages ?? [];
         for (const msg of messages) {
-          out.push(this.normalizeMessage(msg));
+          out.push({ ...this.normalizeMessage(msg), profileName: value?.contacts?.[0]?.profile?.name });
         }
       }
     }

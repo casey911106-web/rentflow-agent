@@ -197,6 +197,12 @@ Para credenciales de Meta de este número, ver `AUTH.md` § WhatsApp Cloud (rent
 - `WHATSAPP_APP_SECRET=...` (App Secret del FB app — para firma de webhooks)
 - `WHATSAPP_ADAPTER` — `cloud` o `mock` (mock para dev sin credenciales reales)
 - `OPERATOR_WHATSAPP_E164` — número del operador para alerts internas
+- `WHATSAPP_AI_REPLIES_ENABLED` — `false` apaga toda respuesta de la IA (hoy `false` en `docker-compose.prod.yml`)
+
+**Desde 2026-12-30 la línea es de Cauceo** (decisión de Carlos): nombre y logo de Cauceo en Meta, la IA no
+contesta y cada mensaje de un lead le llega a Carlos por Telegram (`automation/lead-telegram.scheduler.ts`,
+bot de `TELEGRAM_BOT_TOKEN`). El chat se conecta con `t.me/<bot>?start=<linkCode(token)>` y se guarda en
+AppSetting `leads.telegram`; no va en el repo, que es público.
 
 ## Documentación rica en `docs/`
 

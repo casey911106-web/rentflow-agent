@@ -25,6 +25,9 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
+      # La línea +971 58 506 3316 es de Cauceo (2026-12-30): la IA no contesta y los
+      # leads salen por Telegram. "true" la vuelve a encender.
+      WHATSAPP_AI_REPLIES_ENABLED: "false"
       # nginx-proxy (jwilder) auto-discovery
       VIRTUAL_HOST: rentflow-api.rentalho.com
       VIRTUAL_PORT: "3001"
