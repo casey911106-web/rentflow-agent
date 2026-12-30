@@ -4,6 +4,7 @@ import type { LeadStatus } from '@rentflow/database';
 import { PrismaService } from '../../prisma/prisma.service';
 import { OperatorNotifierService } from '../ai-agent/operator-notifier.service';
 import { SuggestionEngineService, type LeadState } from '../ai-agent/suggestion-engine.service';
+import { aiRepliesEnabled } from './lead-telegram.core';
 
 /**
  * Two follow-up tiers, all measured in minutes-since-OUR-last-reply.
@@ -57,6 +58,7 @@ export class LeadFollowupScheduler {
   /** Every 5 minutes — tier windows are 30 min wide so we never miss. */
   @Cron(CronExpression.EVERY_5_MINUTES, { name: 'lead-followup-sweep' })
   async sweep(): Promise<void> {
+    if (!aiRepliesEnabled()) return;
     if (this.running) {
       this.logger.warn('Skipping sweep — previous run still in progress.');
       return;

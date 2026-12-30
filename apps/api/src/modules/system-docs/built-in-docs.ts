@@ -15,6 +15,29 @@ export const BUILT_IN_DOCS: SystemDoc[] = [
   // AUTOMATIONS
   // ──────────────────────────────────────────────────────────────────
   {
+    id: 'lead-telegram-sweep',
+    category: 'automation',
+    name: 'Leads to Telegram',
+    shortDescription:
+      'Sends every inbound WhatsApp message from a lead to the owner on Telegram, within a minute. The AI does not reply while WHATSAPP_AI_REPLIES_ENABLED is false.',
+    longDescription:
+      'Since 2026-12-30 the WhatsApp line belongs to Cauceo. Inbound messages are stored as before, but no AI suggestion or auto-reply is generated. Every minute this job reads inbound messages of the last 72 h that were not sent yet, groups them per person and sends one Telegram notice with name, phone, text and a wa.me link. A failed notice is retried until the 72 h pass.',
+    schedule: 'Every minute',
+    triggers: ['Cron'],
+    effects: ['Sends one Telegram message per person', 'Stamps WhatsAppMessage.metadata.leadTelegramAt'],
+    configurables: [
+      { key: 'WHATSAPP_AI_REPLIES_ENABLED', default: 'true', description: 'false turns off AI replies and follow-ups. Set to false in docker-compose.prod.yml.' },
+      { key: 'TELEGRAM_BOT_TOKEN', description: 'Bot that sends the notices.' },
+    ],
+    rationale:
+      'A person answers the Cauceo line. The job reads the database instead of the webhook so that a restart or a Telegram outage never loses a lead.',
+    observability: ['API log line `Lead Telegram notice failed (will retry)` when Telegram rejects a notice'],
+    sourceFiles: [
+      'apps/api/src/modules/automation/lead-telegram.scheduler.ts',
+      'apps/api/src/modules/automation/lead-telegram.core.ts',
+    ],
+  },
+  {
     id: 'lead-followup-sweep',
     category: 'automation',
     name: 'Lead follow-up sweep',

@@ -6,6 +6,7 @@ import { isOptOut } from './parsers';
 import { SuggestionEngineService, type LeadState } from '../ai-agent/suggestion-engine.service';
 import { OperatorNotifierService } from '../ai-agent/operator-notifier.service';
 import { SuggestionsService } from '../ai-agent/suggestions.service';
+import { aiRepliesEnabled } from '../automation/lead-telegram.core';
 
 /**
  * Confidence threshold above which the system auto-approves the suggestion
@@ -81,6 +82,10 @@ export class LeadWorkflowRunner {
       await this.handleOptOut(lead.id, lead.whatsappConversation.id);
       return;
     }
+
+    // Interruptor general (2026-12-30): la línea es de Cauceo y contesta una persona. El
+    // mensaje ya quedó guardado y sale por Telegram (automation/lead-telegram.scheduler.ts).
+    if (!aiRepliesEnabled()) return;
 
     // Resolve state from active AIAgentSession.
     const session = await this.prisma.aIAgentSession.findFirst({

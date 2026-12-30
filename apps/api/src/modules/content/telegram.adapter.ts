@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import type { TelegramUpdate } from '../automation/lead-telegram.core';
 
 const TG_API_BASE = 'https://api.telegram.org';
 
@@ -33,6 +34,11 @@ export class TelegramAdapter {
 
   isConfigured(): boolean {
     return this.token.length > 0;
+  }
+
+  /** Mensajes recibidos por el bot en las últimas 24 h (el bot no usa webhook). */
+  async getUpdates(): Promise<TelegramUpdate[]> {
+    return (await this.call('getUpdates', { allowed_updates: ['message'] })) ?? [];
   }
 
   /** Plain-text or HTML message. Returns provider message_id + canonical URL. */

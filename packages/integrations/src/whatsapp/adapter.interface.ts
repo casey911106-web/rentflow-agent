@@ -56,6 +56,8 @@ export interface InboundButtonReply {
 export interface InboundMessage {
   externalId: string;
   from: string;          // E.164
+  /** Nombre del perfil de WhatsApp de quien escribe. */
+  profileName?: string;
   toBusinessNumber: string;
   type: WaMessageType;
   body?: string;
