@@ -74,7 +74,7 @@ export default function SchedulerPage({
     (async () => {
       const sp = await searchParams;
       if (!sp.t) {
-        setError('Missing scheduler token. Ask us for a fresh link on WhatsApp.');
+        setError('Missing scheduler token. Ask your agent for a fresh link.');
         return;
       }
       setTokenId(sp.t);
@@ -160,7 +160,7 @@ export default function SchedulerPage({
       <Wrap>
         <div className="rounded-lg bg-white p-6 text-center shadow-card">
           <p className="text-lg font-semibold text-danger">Cannot reschedule less than 1 hour before the viewing.</p>
-          <p className="mt-2 text-sm text-gray-medium">Please WhatsApp us if you can&apos;t make it.</p>
+          <p className="mt-2 text-sm text-gray-medium">Please tell your agent if you can&apos;t make it.</p>
         </div>
       </Wrap>
     );

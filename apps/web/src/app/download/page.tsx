@@ -3,7 +3,6 @@ import Link from 'next/link';
 const TESTFLIGHT_URL = process.env.NEXT_PUBLIC_TESTFLIGHT_URL ?? '';
 const ANDROID_APK_URL =
   process.env.NEXT_PUBLIC_ANDROID_APK_URL ?? 'https://expo.dev/artifacts/eas/bLHnPAi2eYMGhAmTRYyFzh.apk';
-const SUPPORT_WA_URL = 'https://wa.me/971585063316?text=Quiero%20unirme%20al%20TestFlight%20de%20RentFlow%20Agent%20-%20mi%20Apple%20ID%20es%3A%20';
 
 // Treat empty / placeholder URLs as 'not yet available' so we render an
 // invite-by-email card instead of a broken link until Apple approves the
@@ -88,24 +87,15 @@ export default function DownloadPage() {
               <>
                 <p className="mb-4 text-xs text-gray-dark">
                   iOS distribution is invite-only while Apple finishes reviewing the latest build.
-                  Send us your <strong>Apple ID email</strong> on WhatsApp and we&apos;ll add you within
-                  the day.
+                  Ask your team admin to add your <strong>Apple ID email</strong>.
                 </p>
-                <a
-                  href={SUPPORT_WA_URL}
-                  target="_blank"
-                  rel="noopener"
-                  className="block w-full rounded-md bg-black px-4 py-3 text-center text-sm font-bold text-white hover:bg-gray-900"
-                >
-                  Request iOS access on WhatsApp ↗
-                </a>
                 <details className="mt-4 text-xs text-gray-dark">
                   <summary className="cursor-pointer font-semibold text-gray-dark">
                     What happens next
                   </summary>
                   <ol className="mt-2 list-decimal space-y-1 pl-4 text-gray-medium">
-                    <li>Tell us the email tied to your Apple ID.</li>
-                    <li>We add you to the TestFlight tester list (≤ 24h).</li>
+                    <li>Give your admin the email tied to your Apple ID.</li>
+                    <li>Your admin adds you to the TestFlight tester list.</li>
                     <li>Apple emails you a one-tap install link.</li>
                     <li>Install TestFlight + RentFlow Agent.</li>
                   </ol>
@@ -155,16 +145,6 @@ export default function DownloadPage() {
           </div>
         </div>
 
-        <div className="mt-8 rounded-md bg-white p-5 text-xs text-gray-medium shadow-card">
-          <p className="font-semibold text-navy-deep">Need help?</p>
-          <p className="mt-1">
-            WhatsApp us at{' '}
-            <a href="https://wa.me/971585063316" className="font-semibold text-teal hover:underline">
-              +971 58 506 3316
-            </a>{' '}
-            and we&apos;ll walk you through.
-          </p>
-        </div>
       </main>
     </div>
   );
