@@ -25,15 +25,18 @@ docker compose -f docker-compose.prod.yml build api
 echo "▶ Recreating container..."
 docker compose -f docker-compose.prod.yml up -d --force-recreate api
 
-echo "▶ Waiting 5s for boot..."
-sleep 5
-
-echo "▶ Health check:"
-if curl -fsS http://127.0.0.1:3001/health | head -c 200; then
-  echo
+echo "▶ Waiting for the container healthcheck (up to 90s)..."
+# Port 3001 is only exposed inside the docker network, so ask Docker, not localhost.
+status=starting
+for _ in $(seq 1 30); do
+  status=$(docker inspect -f '{{.State.Health.Status}}' rentflow-api 2>/dev/null || echo missing)
+  [ "$status" = starting ] || [ "$status" = missing ] || break
+  sleep 3
+done
+if [ "$status" = healthy ]; then
   echo "✅ API is healthy."
 else
-  echo "⚠ Health check failed — tailing logs:"
+  echo "⚠ Health check failed ($status) — tailing logs:"
   docker compose -f docker-compose.prod.yml logs --tail=80 api
   exit 1
 fi
